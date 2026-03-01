@@ -1,0 +1,5 @@
+{
+  "error": "No module named 'src_v2'",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\shukl\\GovCortexAi\\scripts\\test_v2_agent_trace.py\", line 127, in main\n    payload = _run_testclient(question=args.question, mode=args.mode, session_id=args.session_id)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\shukl\\GovCortexAi\\scripts\\test_v2_agent_trace.py\", line 85, in _run_testclient\n    from src_v2.api.main import app\nModuleNotFoundError: No module named 'src_v2'\n",
+  "failed_at": "2026-02-28T22:38:03.322429+00:00"
+}

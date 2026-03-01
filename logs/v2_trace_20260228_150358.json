@@ -1,0 +1,273 @@
+{
+  "driver": "testclient",
+  "session_id": "trace-be06704240",
+  "question": "Show monthly net revenue by region for last quarter.",
+  "mode": "governed_memory_on",
+  "started_at": "2026-02-28T23:03:36.938511+00:00",
+  "env": {
+    "GOVCORTEX_DISABLE_CREWAI": "",
+    "COMPOSIO_API_KEY_set": false
+  },
+  "tools_status_http": {
+    "status_code": 200,
+    "body": {
+      "composio_snowflake": {
+        "ready": true,
+        "reason": "ready",
+        "connected_account_id": "ca_zxUZCASlT1Ae",
+        "connected_user_id": "pg-test-59127221-3284-459c-be69-174790c21e47",
+        "tool_count": 20,
+        "toolkits_tried": [
+          "SNOWFLAKE",
+          "SNOWFLAKE_BASIC"
+        ]
+      },
+      "agent_runtime": {
+        "crewai_enabled": true,
+        "llm_task_enabled": true
+      }
+    }
+  },
+  "dual_turn_http": {
+    "status_code": 200,
+    "body": [
+      {
+        "session_id": "trace-be06704240",
+        "lane_id": "left",
+        "mode": "governed_memory_on",
+        "answer": "I was unable to retrieve monthly net revenue by region for the last quarter due to a secure connection error with the data source. Please be aware that when available, data is preview-sized and may not reflect the full scope. Once the connection is restored, a detailed revenue breakdown by region and month will be provided for your review.",
+        "warnings": [],
+        "tool_actions": [
+          {
+            "name": "schema_explorer",
+            "input": {
+              "question": "Show monthly net revenue by region for last quarter.",
+              "database": "GOVCORTEX",
+              "schema": "PUBLIC"
+            },
+            "output_summary": "Schema exploration completed in GOVCORTEX.PUBLIC. Tables: none."
+          },
+          {
+            "name": "notebook_runner",
+            "input": {
+              "template": "net_revenue_by_region_monthly_v1",
+              "inputs": {
+                "question": "Show monthly net revenue by region for last quarter."
+              }
+            },
+            "output_summary": "Executed approved notebook template 'net_revenue_by_region_monthly_v1' via Composio Snowflake with 1 preview rows."
+          }
+        ]
+      },
+      {
+        "session_id": "trace-be06704240",
+        "lane_id": "right",
+        "mode": "governed_memory_on",
+        "answer": "Due to a connection issue related to an SSL certificate verification failure, I was unable to retrieve the data on monthly net revenue by region for the last quarter from the sales database. Please note that when data is available and retrieved, the results provided will be a preview-sized subset and may not represent the complete data set. Once the connection issue is resolved, I can provide a detailed report showing net revenue trends broken down by region on a monthly basis for the specified quarter.",
+        "warnings": [],
+        "tool_actions": [
+          {
+            "name": "schema_explorer",
+            "input": {
+              "question": "Show monthly net revenue by region for last quarter.",
+              "database": "GOVCORTEX",
+              "schema": "PUBLIC"
+            },
+            "output_summary": "Schema exploration completed in GOVCORTEX.PUBLIC. Tables: none."
+          },
+          {
+            "name": "notebook_runner",
+            "input": {
+              "template": "net_revenue_by_region_monthly_v1",
+              "inputs": {
+                "question": "Show monthly net revenue by region for last quarter."
+              }
+            },
+            "output_summary": "Executed approved notebook template 'net_revenue_by_region_monthly_v1' via Composio Snowflake with 1 preview rows."
+          }
+        ]
+      }
+    ]
+  },
+  "left_events_http": {
+    "status_code": 200,
+    "body": {
+      "session_id": "trace-be06704240",
+      "lane_id": "left",
+      "next_cursor": 5,
+      "events": [
+        {
+          "event_id": 0,
+          "event_type": "turn_started",
+          "session_id": "trace-be06704240",
+          "lane_id": "left",
+          "mode": "governed_memory_on",
+          "step": "start",
+          "message": "Turn started.",
+          "data": {},
+          "created_at": "2026-02-28T23:03:41.928003"
+        },
+        {
+          "event_id": 1,
+          "event_type": "intent_classified",
+          "session_id": "trace-be06704240",
+          "lane_id": "left",
+          "mode": "governed_memory_on",
+          "step": "planner",
+          "message": "Planner selected actions.",
+          "data": {
+            "strategy": {
+              "use_tools": true,
+              "use_notebook": true,
+              "sql_query": "SELECT region, DATE_TRUNC('month', order_date) AS month, SUM(net_revenue) AS net_revenue FROM sales_data WHERE order_date >= DATE_TRUNC('quarter', CURRENT_DATE - INTERVAL '1 quarter') AND order_date < DATE_TRUNC('quarter', CURRENT_DATE) GROUP BY region, month ORDER BY region, month;",
+              "python_code": "",
+              "direct_response": ""
+            }
+          },
+          "created_at": "2026-02-28T23:03:47.317016"
+        },
+        {
+          "event_id": 2,
+          "event_type": "tool_result",
+          "session_id": "trace-be06704240",
+          "lane_id": "left",
+          "mode": "governed_memory_on",
+          "step": "schema_explorer",
+          "message": "Schema exploration completed in GOVCORTEX.PUBLIC. Tables: none.",
+          "data": {
+            "name": "schema_explorer",
+            "input": {
+              "question": "Show monthly net revenue by region for last quarter.",
+              "database": "GOVCORTEX",
+              "schema": "PUBLIC"
+            },
+            "output_summary": "Schema exploration completed in GOVCORTEX.PUBLIC. Tables: none."
+          },
+          "created_at": "2026-02-28T23:03:52.381961"
+        },
+        {
+          "event_id": 3,
+          "event_type": "notebook_step_result",
+          "session_id": "trace-be06704240",
+          "lane_id": "left",
+          "mode": "governed_memory_on",
+          "step": "notebook_runner",
+          "message": "Executed approved notebook template 'net_revenue_by_region_monthly_v1' via Composio Snowflake with 1 preview rows.",
+          "data": {
+            "name": "notebook_runner",
+            "input": {
+              "template": "net_revenue_by_region_monthly_v1",
+              "inputs": {
+                "question": "Show monthly net revenue by region for last quarter."
+              }
+            },
+            "output_summary": "Executed approved notebook template 'net_revenue_by_region_monthly_v1' via Composio Snowflake with 1 preview rows."
+          },
+          "created_at": "2026-02-28T23:03:57.867252"
+        },
+        {
+          "event_id": 4,
+          "event_type": "turn_completed",
+          "session_id": "trace-be06704240",
+          "lane_id": "left",
+          "mode": "governed_memory_on",
+          "step": "done",
+          "message": "Turn completed.",
+          "data": {},
+          "created_at": "2026-02-28T23:03:58.909365"
+        }
+      ]
+    }
+  },
+  "right_events_http": {
+    "status_code": 200,
+    "body": {
+      "session_id": "trace-be06704240",
+      "lane_id": "right",
+      "next_cursor": 5,
+      "events": [
+        {
+          "event_id": 0,
+          "event_type": "turn_started",
+          "session_id": "trace-be06704240",
+          "lane_id": "right",
+          "mode": "governed_memory_on",
+          "step": "start",
+          "message": "Turn started.",
+          "data": {},
+          "created_at": "2026-02-28T23:03:41.929530"
+        },
+        {
+          "event_id": 1,
+          "event_type": "intent_classified",
+          "session_id": "trace-be06704240",
+          "lane_id": "right",
+          "mode": "governed_memory_on",
+          "step": "planner",
+          "message": "Planner selected actions.",
+          "data": {
+            "strategy": {
+              "use_tools": true,
+              "use_notebook": true,
+              "sql_query": "SELECT DATE_TRUNC('month', order_date) AS month, region, SUM(net_revenue) AS total_net_revenue FROM sales_data WHERE order_date >= DATE_TRUNC('quarter', CURRENT_DATE) - INTERVAL '3 months' AND order_date < DATE_TRUNC('quarter', CURRENT_DATE) GROUP BY month, region ORDER BY month, region;",
+              "python_code": "",
+              "direct_response": ""
+            }
+          },
+          "created_at": "2026-02-28T23:03:45.545651"
+        },
+        {
+          "event_id": 2,
+          "event_type": "tool_result",
+          "session_id": "trace-be06704240",
+          "lane_id": "right",
+          "mode": "governed_memory_on",
+          "step": "schema_explorer",
+          "message": "Schema exploration completed in GOVCORTEX.PUBLIC. Tables: none.",
+          "data": {
+            "name": "schema_explorer",
+            "input": {
+              "question": "Show monthly net revenue by region for last quarter.",
+              "database": "GOVCORTEX",
+              "schema": "PUBLIC"
+            },
+            "output_summary": "Schema exploration completed in GOVCORTEX.PUBLIC. Tables: none."
+          },
+          "created_at": "2026-02-28T23:03:50.711725"
+        },
+        {
+          "event_id": 3,
+          "event_type": "notebook_step_result",
+          "session_id": "trace-be06704240",
+          "lane_id": "right",
+          "mode": "governed_memory_on",
+          "step": "notebook_runner",
+          "message": "Executed approved notebook template 'net_revenue_by_region_monthly_v1' via Composio Snowflake with 1 preview rows.",
+          "data": {
+            "name": "notebook_runner",
+            "input": {
+              "template": "net_revenue_by_region_monthly_v1",
+              "inputs": {
+                "question": "Show monthly net revenue by region for last quarter."
+              }
+            },
+            "output_summary": "Executed approved notebook template 'net_revenue_by_region_monthly_v1' via Composio Snowflake with 1 preview rows."
+          },
+          "created_at": "2026-02-28T23:03:54.798018"
+        },
+        {
+          "event_id": 4,
+          "event_type": "turn_completed",
+          "session_id": "trace-be06704240",
+          "lane_id": "right",
+          "mode": "governed_memory_on",
+          "step": "done",
+          "message": "Turn completed.",
+          "data": {},
+          "created_at": "2026-02-28T23:03:57.173329"
+        }
+      ]
+    }
+  },
+  "completed_at": "2026-02-28T23:03:58.954543+00:00"
+}

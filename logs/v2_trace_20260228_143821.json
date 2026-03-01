@@ -1,0 +1,5 @@
+{
+  "error": "No module named 'crewai'",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\shukl\\GovCortexAi\\scripts\\test_v2_agent_trace.py\", line 131, in main\n    payload = _run_testclient(question=args.question, mode=args.mode, session_id=args.session_id)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\shukl\\GovCortexAi\\scripts\\test_v2_agent_trace.py\", line 89, in _run_testclient\n    from src_v2.api.main import app\n  File \"C:\\Users\\shukl\\GovCortexAi\\src_v2\\api\\main.py\", line 21, in <module>\n    from src_v2.orchestrator.react_agent import ReActAnalyticsAgent\n  File \"C:\\Users\\shukl\\GovCortexAi\\src_v2\\orchestrator\\react_agent.py\", line 11, in <module>\n    from crewai import Agent, Task\nModuleNotFoundError: No module named 'crewai'\n",
+  "failed_at": "2026-02-28T22:38:21.711062+00:00"
+}
